@@ -180,6 +180,44 @@ section{padding-block:clamp(72px,10vw,120px)}
 .job li{position:relative;padding-left:22px;color:var(--muted)}
 .job li::before{content:"+";position:absolute;left:0;color:var(--acc);font-family:var(--f-mono)}
 @media (max-width:760px){.job{grid-template-columns:1fr;gap:12px}}
+.voices-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:center;margin-top:88px}
+.voices-head{display:grid;gap:16px;align-content:start}
+.voices-head h3{margin:0;font:500 clamp(28px,3.2vw,42px)/1.08 var(--f-body);letter-spacing:-.03em}
+.voices-head p{margin:0;color:var(--muted);max-width:26em}
+.deck-ctrl{display:flex;align-items:center;gap:14px;margin-top:10px}
+.deck-ctrl button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font:400 18px var(--f-mono);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.deck-ctrl button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.deck-ctrl .count{font:400 13px var(--f-mono);color:var(--muted);min-width:64px;text-align:center}
+.deck-ctrl .count b{color:var(--fg);font-weight:500}
+.deck{position:relative;padding-right:64px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck:focus-visible .voice[data-k="0"]{border-color:var(--acc-line)}
+.deck-stage{position:relative;transition:height .45s var(--ease)}
+.voice{position:absolute;inset:0 0 auto 0;margin:0;padding:34px 34px 26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;display:grid;gap:22px;transform-origin:right center;
+  transition:transform .55s var(--ease),opacity .45s var(--ease),border-color .35s,background .45s;will-change:transform;cursor:grab}
+.voice.drag{transition:none;cursor:grabbing}
+.voice[data-k="0"]{z-index:5;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.voice[data-k="1"]{z-index:4;transform:translateX(28px) scale(.93);background:#161618;border-color:var(--line-2)}
+.voice[data-k="2"]{z-index:3;transform:translateX(54px) scale(.86);background:#111113;border-color:var(--line)}
+.voice[data-k="h"]{z-index:1;transform:translateX(54px) scale(.86);opacity:0;pointer-events:none}
+.voice:not([data-k="0"]) > *{opacity:0;transition:opacity .3s}
+.voice[data-k="0"] > *{opacity:1;transition:opacity .4s .15s}
+.voice:not([data-k="0"]){cursor:pointer}
+.voice .q{font:900 52px/0.6 var(--f-dot);color:var(--acc);height:22px}
+.voice blockquote{margin:0;color:var(--fg);font-size:clamp(17px,1.5vw,20px);line-height:1.6;letter-spacing:-.005em}
+.voice figcaption{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.voice .av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font:600 14px var(--f-mono);flex:none}
+.voice .who{font-size:15px}
+.voice details{font-size:14px;color:var(--muted)}
+.voice summary{cursor:pointer;list-style:none;font:400 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary::before{content:"+";color:var(--acc)}
+.voice details[open] summary::before{content:"−"}
+.voice summary:hover{color:var(--fg)}
+.voice details p{margin:12px 0 0;direction:rtl;text-align:right;line-height:1.9;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+@media (max-width:900px){.voices-wrap{grid-template-columns:1fr;gap:32px;margin-top:64px}}
+@media (max-width:560px){.deck{padding-right:30px}.voice{padding:26px 22px 20px}
+  .voice[data-k="1"]{transform:translateX(14px) scale(.95)}.voice[data-k="2"],.voice[data-k="h"]{transform:translateX(27px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.voice,.deck-stage{transition:none}}
 
 /* projects */
 .feature{border:1px solid var(--line);border-radius:4px;background:var(--surface);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;padding:clamp(24px,4vw,40px);margin-bottom:28px;align-items:center}
@@ -392,11 +430,75 @@ footer{padding:48px 0 28px;overflow:hidden}
       <article class="job reveal">
         <div class="when"><span>01/2026 – Present</span></div>
         <div>
-          <h3>Flutter Mentor</h3>
+          <h3>Programming Instructor</h3>
           <p class="org">EraaSoft · Education &amp; Training</p>
-          <ul><li>Mentored 500+ students in Flutter through hands-on projects and code reviews.</li></ul>
+          <ul>
+            <li>Taught 500+ students programming fundamentals in C++, from their first lines of code to OOP.</li>
+            <li>Teach students to think like programmers: break a problem down, then solve it step by step.</li>
+            <li>Explain data structures and algorithms simply, with hands-on practice in every session.</li>
+          </ul>
         </div>
       </article>
+      <article class="job reveal">
+        <div class="when"><span>01/2026 – Present</span></div>
+        <div>
+          <h3>Flutter Mentor</h3>
+          <p class="org">EraaSoft · Education &amp; Training</p>
+          <ul><li>Mentored students in Flutter through hands-on projects and code reviews.</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="voices-wrap">
+      <div class="voices-head reveal">
+        <span class="label">Feedback</span>
+        <h3>What my students <span class="dot">say</span></h3>
+        <p>Real messages from students I taught, translated from Arabic. Tap “Original” to read each one as it was sent.</p>
+        <div class="deck-ctrl">
+          <button type="button" class="prev" aria-label="Previous message">←</button>
+          <span class="count" aria-live="polite"><b>01</b> / 06</span>
+          <button type="button" class="next" aria-label="Next message">→</button>
+        </div>
+      </div>
+      <div class="deck reveal" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Student feedback, swipe or use arrow keys">
+        <div class="deck-stage">
+          <figure class="voice">
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>Thank you for your patience with my many, sometimes strange questions, and for answering every single time, no matter how simple or repeated they were. Thank you for calming me down when I was stressed about grades. The course may be over, but what I learned from you will stay with me.</blockquote>
+          <details><summary>Original (Arabic)</summary><p lang="ar">شكرًا لحضرتك على سعة صدرك مع أسئلتي الكتير والغريبة أحيانًا، وعلى كل مرة كنت بتساعدني وترد عليّا مهما كانت أسئلتي بسيطة أو متكررة. وشكرًا إنك كنت بتطمني وقت خوفي من الدرجات وتوتري… يمكن الكورس انتهى، لكن أثر حضرتك وكل حاجة اتعلمتها منك هيفضلوا معايا.</p></details>
+          <figcaption><span class="av">Y</span><span class="who">Yasmina</span></figcaption>
+        </figure>
+          <figure class="voice">
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>The Flutter journey was full of details, but thanks to your explanations and follow-up we got through it. I learned a lot, both technically and in how I think and solve problems. In our project I faced errors I'd never seen before, and I got through them and understood how to fix them.</blockquote>
+          <details><summary>Original (Arabic)</summary><p lang="ar">الرحلة مع فلاتر كانت مليانة تفاصيل كتير اوي بس بفضل شرحك… ومتابعتك قدرنا نعديها… استفدت كتير جداً سواء على المستوى التقني أو في طريقة التفكير وحل المشاكل… وبالنسبه للبروجيكت بتاعنا حرفيا حسيت انو انا اتحطيت فحاجات جديده اول مره اتحط فيها واول مره اقابل الايرور دي بس الحمدلله عدت وفهمت حل الايرور.</p></details>
+          <figcaption><span class="av">M</span><span class="who">Mariam</span></figcaption>
+        </figure>
+          <figure class="voice">
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>The content is well organized and clear, explained in more than one way, step by step. The instructor is really skilled, explains things in a great way, and even with long sessions he keeps it light on us.</blockquote>
+          <details><summary>Original (Arabic)</summary><p lang="ar">المحتوى جميل جدا منظم الشرح مرتب و بيتم توصيله بأكتر من طريقة و واضح وماشيين خطوه ب خطوه… الانستراكتور محترم جدا وشاطر اوووي طريقته في توصيل المعلومه حلوه ورغم وقت السيشن مخليها خفيفه علينا.</p></details>
+          <figcaption><span class="av">H</span><span class="who">Hanin E.</span></figcaption>
+        </figure>
+          <figure class="voice">
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>You were one of the best people we had. You gave us lessons that helped us grow, and whenever we got stuck, you'd explain it, give us questions to practice, and encourage us.</blockquote>
+          <details><summary>Original (Arabic)</summary><p lang="ar">كنت من احسن الناس معانا وكنت بتدينا دروس تفيدنا وتساعدنا نكبر في نفسنا ولو حاجه وقفه معانا تقولهالنا وتشرحلنا وتدينا اساله وتشجعنا.</p></details>
+          <figcaption><span class="av">H</span><span class="who">Haneen A.</span></figcaption>
+        </figure>
+          <figure class="voice">
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>The way he explains is really good. Eng. Anas explains everything in detail, and he doesn't mind going over it more than once.</blockquote>
+          <details><summary>Original (Arabic)</summary><p lang="ar">طريقه الشرح كويسه جدا بشمهندس أنس بيشرح كل حاجه بالتفصيل وبيعديها اكتر من مره عادي.</p></details>
+          <figcaption><span class="av">H</span><span class="who">Haneen F.</span></figcaption>
+        </figure>
+          <figure class="voice">
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>Eng. Anas really never falls short with us.</blockquote>
+          <details><summary>Original (Arabic)</summary><p lang="ar">والبشمهندس انس الله يباركله مش مقصر معنا.</p></details>
+          <figcaption><span class="av">S</span><span class="who">Student</span></figcaption>
+        </figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -651,6 +753,38 @@ function PixelName(el, text){
     if (navigator.clipboard) navigator.clipboard.writeText(mail).then(function(){ say('Email copied'); }, function(){ say(mail); });
     else say(mail);
   });
+})();
+</script>
+
+<script>
+(function(){
+  var deck=document.querySelector('.deck'); if(!deck) return;
+  var stage=deck.querySelector('.deck-stage'), cards=[].slice.call(stage.querySelectorAll('.voice')), n=cards.length, cur=0;
+  var cnt=document.querySelector('.deck-ctrl .count');
+  function pad(x){return (x<10?'0':'')+x}
+  function k(i){var d=(i-cur+n)%n; return d<3?String(d):'h'}
+  function fit(){var h=0; cards.forEach(function(c){h=Math.max(h,c.offsetHeight)}); stage.style.height=h+'px'}
+  function render(){cards.forEach(function(c,i){c.dataset.k=k(i);c.style.transform='';c.style.opacity='';c.setAttribute('aria-hidden',k(i)!=='0')}); cnt.innerHTML='<b>'+pad(cur+1)+'</b> / '+pad(n); fit()}
+  function go(dir){
+    if(dir>0){ var top=cards[cur]; top.style.transform='translateX(-115%) rotate(-8deg)'; top.style.opacity='0';
+      setTimeout(function(){ cur=(cur+1)%n; top.classList.add('drag'); render(); top.offsetHeight; top.classList.remove('drag'); },260);
+    } else { cur=(cur-1+n)%n; var c=cards[cur]; c.classList.add('drag'); c.dataset.k='0'; c.style.transform='translateX(-115%) rotate(-8deg)'; c.style.opacity='0'; c.offsetHeight; c.classList.remove('drag'); render(); }
+  }
+  document.querySelector('.deck-ctrl .next').onclick=function(){go(1)};
+  document.querySelector('.deck-ctrl .prev').onclick=function(){go(-1)};
+  deck.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()} if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+  cards.forEach(function(c){ c.addEventListener('toggle',fit,true); c.addEventListener('click',function(e){ if(c.dataset.k!=='0' && !moved){ go(1) } }); });
+  var sx=0,sy=0,dx=0,down=false,dragging=false,moved=false,el=null;
+  stage.addEventListener('pointerdown',function(e){ el=e.target.closest('.voice'); if(!el||el.dataset.k!=='0'||e.target.closest('summary,details p')) return; down=true;dragging=false;moved=false;sx=e.clientX;sy=e.clientY;dx=0 });
+  window.addEventListener('pointermove',function(e){ if(!down) return; dx=e.clientX-sx; var dy=e.clientY-sy;
+    if(!dragging){ if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){dragging=true;moved=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){} } else if(Math.abs(dy)>10){down=false;return} else return }
+    el.style.transform='translateX('+dx+'px) rotate('+(dx/28)+'deg)'; });
+  function up(){ if(!down) return; down=false; if(!dragging) return; el.classList.remove('drag');
+    if(dx<-70) go(1); else if(dx>70){ el.style.transform=''; go(-1) } else el.style.transform='';
+    setTimeout(function(){moved=false},50) }
+  window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
+  window.addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+  render();
 })();
 </script>
 </body>
